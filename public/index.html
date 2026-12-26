@@ -25,8 +25,8 @@
 <script>
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 const scoreEl=document.querySelector('#score'),boostEl=document.querySelector('#boost'),panel=document.querySelector('#panel'),sub=document.querySelector('#sub');
-let W,H,DPR,roadW,laneW,player,traffic,particles,stars,score,boost,playing=false,last=0,t=0,shake=0;
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);roadW=Math.min(W*.72,520);laneW=roadW/3;stars=Array.from({length:55},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()}));}
+let W,H,DPR,roadW,laneW,player,traffic=[],particles=[],stars=[],score=0,boost=100,playing=false,last=0,t=0,shake=0;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);roadW=Math.min(W*.72,520);laneW=roadW/3;if(!player)player={lane:1,x:W/2,y:H*.78,w:52,h:86,tilt:0};stars=Array.from({length:55},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()}));}
 addEventListener('resize',resize);resize();
 function reset(){player={lane:1,x:W/2,y:H*.78,w:52,h:86,tilt:0};traffic=[];particles=[];score=0;boost=100;playing=true;last=performance.now();panel.style.display='none';}
 document.querySelector('#start').onclick=()=>reset();
